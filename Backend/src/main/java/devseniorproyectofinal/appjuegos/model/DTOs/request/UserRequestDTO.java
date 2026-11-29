@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Pattern;
 public record UserRequestDTO(
 
     @NotBlank(message = "User name es obligatorio")
-    @Pattern(regexp = "^[a-zA-Z1-9]{2,50}$")
+    @Pattern(regexp = "^[a-zA-Z0-9]{2,50}$")
     String username,
 
     @NotBlank(message = "Password es obligatorio")
