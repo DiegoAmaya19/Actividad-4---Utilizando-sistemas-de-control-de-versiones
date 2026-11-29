@@ -6,6 +6,7 @@ import java.util.UUID;
 import org.springframework.data.domain.Pageable;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
 
 public interface ProductService {
@@ -20,7 +21,7 @@ public interface ProductService {
     ProductResponseDTO readProductByUuid(String uuid);
 
     // Metodo de Read All
-    Iterable<ProductResponseDTO> readAllProducts(Pageable pageable);
+    PageResponseDTO<ProductResponseDTO> readAllProducts(Pageable pageable);
 
     // Metodo de Read for name that contains
     List<ProductResponseDTO> readProductByName(String name, Pageable pageable);

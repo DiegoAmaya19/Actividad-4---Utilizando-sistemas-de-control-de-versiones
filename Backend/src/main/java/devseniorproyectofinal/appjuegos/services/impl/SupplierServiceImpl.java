@@ -2,11 +2,13 @@ package devseniorproyectofinal.appjuegos.services.impl;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.SupplierMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.SupplierRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.SupplierResponseDTO;
 import devseniorproyectofinal.appjuegos.model.entity.CategoryProduct;
 import devseniorproyectofinal.appjuegos.model.entity.Supplier;
@@ -100,12 +102,10 @@ public class SupplierServiceImpl implements SupplierService {
 
     @Override
     @Transactional
-    public List<SupplierResponseDTO> readAll() {
+    public PageResponseDTO<SupplierResponseDTO> readAll(Pageable pageable) {
 
-        return supplierRepository.findAll()
-                .stream()
-                .map(supplierMapper::toResponseDTO)
-                .toList();
+        return PageResponseDTO.from(supplierRepository.findAll(pageable)
+                .map(supplierMapper::toResponseDTO));
 
     }
 

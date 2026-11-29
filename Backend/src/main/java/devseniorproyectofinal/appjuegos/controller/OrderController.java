@@ -7,6 +7,8 @@ import java.time.LocalTime;
 import java.time.ZoneOffset;
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 import devseniorproyectofinal.appjuegos.services.OrderService;
 import lombok.RequiredArgsConstructor;
@@ -49,9 +52,10 @@ public class OrderController {
     }
 
     @GetMapping("/all")
-    public ResponseEntity<List<OrderResponse>> getAllOrders() {
+    public ResponseEntity<PageResponseDTO<OrderResponse>> getAllOrders(
+            @PageableDefault(size = 10) Pageable pageable) {
 
-        return ResponseEntity.ok(orderService.readAllOrders());
+        return ResponseEntity.ok(orderService.readAllOrders(pageable));
 
     }
 

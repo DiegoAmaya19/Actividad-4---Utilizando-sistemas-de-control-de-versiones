@@ -7,11 +7,13 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.math.BigDecimal;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.OrderMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 import devseniorproyectofinal.appjuegos.model.entity.Order;
 import devseniorproyectofinal.appjuegos.model.entity.OrderDetails;
@@ -98,11 +100,10 @@ public class OrderServiceImpl implements OrderService {
     // Busqueda de todas las ordenes
     @Override
     @Transactional
-    public List<OrderResponse> readAllOrders() {
+    public PageResponseDTO<OrderResponse> readAllOrders(Pageable pageable) {
 
-        return orderRepository.findAll().stream()
-                .map(orderMapper::toResponse)
-                .toList();
+        return PageResponseDTO.from(orderRepository.findAll(pageable)
+                .map(orderMapper::toResponse));
     }
 
     // Busqueda por ID Order

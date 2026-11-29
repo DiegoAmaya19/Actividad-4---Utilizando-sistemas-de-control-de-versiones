@@ -4,6 +4,8 @@ import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 //import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
 import devseniorproyectofinal.appjuegos.model.enums.TypeUserEnum;
 import devseniorproyectofinal.appjuegos.services.UserService;
@@ -122,8 +125,10 @@ public class UserController {
 
     // Metodo para la lectura de datos del User R -> ReadAll
     @GetMapping("view/all")
-    public List<UserResponseDTO> userReadAll() {
-        return userService.readAll();
+    public ResponseEntity<PageResponseDTO<UserResponseDTO>> userReadAll(
+            @PageableDefault(size = 10) Pageable pageable) {
+
+        return ResponseEntity.ok(userService.readAll(pageable));
     }
 
     // Metodo para la actualizar datos del User U -> Update
