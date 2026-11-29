@@ -30,7 +30,7 @@ public class GlobalExceptionHandler {
 
         // Es un estandar cuando se tiene un link que redirige hacia
         // la vaidacion o informacion util para resover este error
-        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setType(URI.create("https://api.appHardSoftGames/errors/validation"));
         problemDetail.setTitle("Validacion de datos no validos");
 
         return problemDetail;
@@ -45,7 +45,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "Valor Null " + ex.getMessage());
 
-        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setType(URI.create("https://api.appHardSoftGames/errors/validation"));
         problemDetail.setTitle("Validacion de datos nulos");
 
         return problemDetail;
@@ -60,7 +60,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.NOT_FOUND,
                 "Valor nulo en la peticion o controller");
 
-        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setType(URI.create("https://api.appHardSoftGames/errors/validation"));
         problemDetail.setTitle("Validacion de datos nulos desde controller");
 
         return problemDetail;
@@ -76,7 +76,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "Valor no encontrado " + ex.getMessage());
 
-        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setType(URI.create("https://api.appHardSoftGames/errors/validation"));
         problemDetail.setTitle("La validacion de datos no encontro el valor de referencia");
 
         return problemDetail;
@@ -92,7 +92,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.NOT_FOUND,
                 "Valor no encontrado, " + ex.getMessage());
 
-        problemDetail.setType(URI.create("htpps://api.appHardSoftGames/errors/validation"));
+        problemDetail.setType(URI.create("https://api.appHardSoftGames/errors/validation"));
         problemDetail.setTitle("La validacion de datos no encontro el valor de referencia");
         problemDetail.setProperty("resourceName", ex.getResourceName());
         problemDetail.setProperty("fieldName", ex.getFieldName());
