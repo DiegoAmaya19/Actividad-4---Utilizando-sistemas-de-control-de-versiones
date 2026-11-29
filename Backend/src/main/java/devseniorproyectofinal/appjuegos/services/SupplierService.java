@@ -2,7 +2,9 @@ package devseniorproyectofinal.appjuegos.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.SupplierRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.SupplierResponseDTO;
 
 public interface SupplierService {
@@ -23,7 +25,7 @@ public interface SupplierService {
     List<SupplierResponseDTO> readByContact(String contact);
 
     // Metodo de Raad All
-    List<SupplierResponseDTO> readAll();
+    PageResponseDTO<SupplierResponseDTO> readAll(Pageable pageable);
 
     // Metodo de Count
     Long countSuppliers();

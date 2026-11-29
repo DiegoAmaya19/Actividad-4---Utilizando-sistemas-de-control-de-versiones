@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
 import devseniorproyectofinal.appjuegos.services.ProductService;
 import jakarta.validation.Valid;
@@ -58,11 +60,8 @@ public class ProductController {
 
     // Metodo para la lectura de todos los productos R -> Read All
     @GetMapping("/all")
-    public ResponseEntity<Iterable<ProductResponseDTO>> productReadAll(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-
-        Pageable pageable = PageRequest.of(page, size);
+    public ResponseEntity<PageResponseDTO<ProductResponseDTO>> productReadAll(
+            @PageableDefault(size = 10, sort = "nameProduct") Pageable pageable) {
 
         return ResponseEntity.ok(productService.readAllProducts(pageable));
     }

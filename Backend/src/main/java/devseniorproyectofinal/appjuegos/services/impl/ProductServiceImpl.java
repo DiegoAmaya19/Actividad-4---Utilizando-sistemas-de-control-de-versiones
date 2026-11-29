@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.ProductMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.ProductRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.ProductResponseDTO;
 import devseniorproyectofinal.appjuegos.repository.CategoryProductRepository;
 import devseniorproyectofinal.appjuegos.repository.ProductRepository;
@@ -74,13 +75,10 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     @Transactional
-    public Iterable<ProductResponseDTO> readAllProducts(Pageable pageable) {
+    public PageResponseDTO<ProductResponseDTO> readAllProducts(Pageable pageable) {
 
-        var entities = productRepository.findAllByOrderByNameProductAsc(pageable);
-
-        return entities.stream()
-                .map(productMapper::toResponseDTO)
-                .toList();
+        return PageResponseDTO.from(productRepository.findAll(pageable)
+                .map(productMapper::toResponseDTO));
 
     }
 

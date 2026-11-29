@@ -3,12 +3,14 @@ package devseniorproyectofinal.appjuegos.services.impl;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import devseniorproyectofinal.appjuegos.exceptions.ResourceNotFoundException;
 import devseniorproyectofinal.appjuegos.mapper.UserMapper;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.UserRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.UserResponseDTO;
 import devseniorproyectofinal.appjuegos.model.entity.User;
 import devseniorproyectofinal.appjuegos.model.entity.UserDetails;
@@ -159,13 +161,10 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public List<UserResponseDTO> readAll() {
+    public PageResponseDTO<UserResponseDTO> readAll(Pageable pageable) {
 
-        List<User> listUsers = userRepository.findAll();
-
-        return listUsers.stream()
-                .map(userMapper::toResponseDTO)
-                .toList();
+        return PageResponseDTO.from(userRepository.findAll(pageable)
+                .map(userMapper::toResponseDTO));
 
     }
 

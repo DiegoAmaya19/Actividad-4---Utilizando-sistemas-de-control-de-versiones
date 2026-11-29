@@ -3,13 +3,15 @@ package devseniorproyectofinal.appjuegos.services;
 import java.time.Instant;
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
 import devseniorproyectofinal.appjuegos.model.DTOs.request.OrderRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.OrderResponse;
 
 public interface OrderService {
 
     // Metodo de Read All
-    List<OrderResponse> readAllOrders();
+    PageResponseDTO<OrderResponse> readAllOrders(Pageable pageable);
     
     // Metodo de Create
     OrderResponse createOrder(OrderRequestDTO orderRequestDTO);

@@ -3,6 +3,8 @@ package devseniorproyectofinal.appjuegos.controller;
 import java.net.URI;
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.MvcUriComponentsBuilder;
 
 import devseniorproyectofinal.appjuegos.model.DTOs.request.SupplierRequestDTO;
+import devseniorproyectofinal.appjuegos.model.DTOs.response.PageResponseDTO;
 import devseniorproyectofinal.appjuegos.model.DTOs.response.SupplierResponseDTO;
 import devseniorproyectofinal.appjuegos.services.SupplierService;
 import jakarta.validation.Valid;
@@ -74,9 +77,10 @@ public class SupplierController {
     }
 
     @GetMapping("/all")
-    public ResponseEntity<List<SupplierResponseDTO>> readAll() {
+    public ResponseEntity<PageResponseDTO<SupplierResponseDTO>> readAll(
+            @PageableDefault(size = 10) Pageable pageable) {
 
-        return ResponseEntity.ok(supplierService.readAll());
+        return ResponseEntity.ok(supplierService.readAll(pageable));
 
     }
 
